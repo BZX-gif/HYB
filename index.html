@@ -520,7 +520,7 @@
     'void main() {',
     '  vec4 mv = modelViewMatrix * vec4(position, 1.);',
     '  gl_Position = projectionMatrix * mv;',
-    '  gl_PointSize = max(uMin, (.09 + .16 * aSeed.x * aSeed.x) * uUnit / -mv.z);',
+    '  gl_PointSize = clamp((.09 + .16 * aSeed.x * aSeed.x) * uUnit / -mv.z, uMin, uMin * 4.);',
     '  vAlpha = uAlpha * uIntro * (.3 + .6 * aSeed.y) * (.7 + .3 * sin(uTime * (.4 + aSeed.z) + aSeed.w * 6.2831853));',
     '  vTone = aSeed.z; vSoft = 0.;',
     '}'
