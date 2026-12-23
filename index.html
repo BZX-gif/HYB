@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HYB Group of Companies</title>
+<meta name="description" content="HYB is one group building the industries of the next century: energy, infrastructure, health, capital, space and technology.">
+<meta name="theme-color" content="#f3f0ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#050505" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,600&family=Jost:wght@300;500&display=swap">
+<style>
+  /* ---------- Theme: follows the system, data-theme="dark" forces dark ---------- */
+  :root {
+    color-scheme: light;
+    --bg: #f3f0ea;
+    --bg-0: rgba(243, 240, 234, 0);
+    --bg-soft: rgba(243, 240, 234, .72);
+    --text: #15120c;
+    --gold: #8a641c;
+    --serif: "Bodoni Moda", "Bodoni 72", Didot, "Times New Roman", serif;
+    --sans: "Jost", "Century Gothic", Futura, system-ui, sans-serif;
+    --pad: clamp(1.25rem, 6vw, 7rem);
+    --head: 5.5rem;
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #050505;
+    --bg-0: rgba(5, 5, 5, 0);
+    --bg-soft: rgba(5, 5, 5, .72);
+    --text: #f6f1e6;
+    --gold: #e0bb6a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --bg: #050505;
+      --bg-0: rgba(5, 5, 5, 0);
+      --bg-soft: rgba(5, 5, 5, .72);
+      --text: #f6f1e6;
+      --gold: #e0bb6a;
+    }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; }
+  html { background: var(--bg); -webkit-text-size-adjust: 100%; }
+  body {
+    color: var(--text);
+    font: 300 clamp(1.1rem, 1.35vw, 1.35rem)/1.55 var(--sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  ::selection { background: var(--gold); color: var(--bg); }
+
+  /* ---------- Fixed layers ---------- */
+  #stage {
+    position: fixed; top: 0; left: 0; z-index: 0;
+    width: 100%; height: 100vh; height: 100lvh;
+    display: block; pointer-events: none;
+  }
+  header {
+    position: fixed; inset: 0 0 auto; z-index: 3;
+    height: var(--head);
+    padding: 0 max(var(--pad), env(safe-area-inset-right)) 0 max(var(--pad), env(safe-area-inset-left));
+    display: flex; align-items: center; justify-content: space-between;
+    pointer-events: none;
+  }
+  /* Keeps the wordmark clear while copy scrolls beneath it */
+  header::before {
+    content: ""; position: absolute; inset: 0 0 -1.5rem; z-index: -1;
+    background: linear-gradient(var(--bg) 25%, var(--bg-0));
+  }
+  .mark { font: 600 1.6rem/1 var(--serif); letter-spacing: .2em; }
+  #film {
+    pointer-events: auto; cursor: pointer;
+    min-width: 9.6rem; min-height: 2.9rem; padding: .5rem 1.4rem;
+    font: 500 1rem/1 var(--sans);
+    color: var(--text); background: var(--bg-soft);
+    border: 1px solid var(--gold); border-radius: 0;
+    transition: background-color .35s, color .35s;
+  }
+  #film:active { background: var(--gold); color: var(--bg); }
+  @media (hover: hover) { #film:hover { background: var(--gold); color: var(--bg); } }
+  #film:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+  #bar {
+    position: fixed; inset: auto 0 0; z-index: 3; height: 3px;
+    background: var(--gold);
+    transform: scaleX(0); transform-origin: 0 50%;
+    pointer-events: none;
+  }
+  [hidden], .no-webgl #stage, .no-webgl #film { display: none !important; }
+
+  /* ---------- Sections ---------- */
+  main { position: relative; z-index: 1; overflow: hidden; overflow: clip; }
+  section {
+    min-height: 100vh; min-height: 100svh;
+    padding: calc(var(--head) + 1rem) var(--pad) 4.5rem;
+    display: flex; align-items: center;
+  }
+  .copy { position: relative; }
+  /* Soft pool of background colour behind the words */
+  .copy::before {
+    content: ""; position: absolute; z-index: -1;
+    inset: -18% -14%;
+    background: radial-gradient(closest-side, var(--bg-soft), var(--bg-0));
+    pointer-events: none;
+  }
+  h1, h2 {
+    font: 400 clamp(2.8rem, 7vw, 6.5rem)/1 var(--serif);
+    font-variation-settings: "opsz" 32;   /* sturdier hairlines, legible over the points */
+    letter-spacing: -.02em;
+    max-width: 11ch;
+    text-wrap: balance;
+    text-shadow: 0 0 .12em var(--bg), 0 0 .35em var(--bg), 0 0 .8em var(--bg);
+  }
+  .copy p {
+    max-width: 25em; margin-top: 1.6rem;
+    text-wrap: pretty;
+    text-shadow: 0 0 .3em var(--bg), 0 0 .8em var(--bg), 0 0 1.6em var(--bg);
+  }
+  .copy .line { margin-top: 1.1rem; font-size: 1rem; font-weight: 500; color: var(--gold); }
+
+  .finale { align-items: flex-end; justify-content: center; text-align: center; padding-bottom: 10vh; padding-bottom: 10svh; }
+  .finale h2, .finale p { margin-inline: auto; }
+
+  @media (max-width: 820px), (max-aspect-ratio: 4/5) {
+    :root { --head: 4.75rem; }
+    section { align-items: flex-end; padding-bottom: 10vh; padding-bottom: 10svh; }
+    .copy p { margin-top: 1.1rem; }
+    .copy .line { margin-top: .8rem; }
+    .mark { font-size: 1.4rem; }
+    #film { min-width: 8.6rem; padding-inline: 1rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { #film { transition: none; } }
+</style>
+</head>
+<body>
+
+<canvas id="stage" aria-hidden="true"></canvas>
+
+<header>
+  <span class="mark">HYB</span>
+  <button id="film" type="button" hidden>Play the film</button>
+</header>
+
+<main>
+  <section>
+    <div class="copy">
+      <h1>The world, held to a higher standard</h1>
+      <p>HYB is one group building the industries of the next century. Scroll to enter.</p>
+    </div>
+  </section>
+  <section>
+    <div class="copy">
+      <h2>Energy</h2>
+      <p>We capture sunlight and wind, and keep whole cities lit.</p>
+      <p class="line">Solar, storage, green hydrogen</p>
+    </div>
+  </section>
+  <section>
+    <div class="copy">
+      <h2>Infrastructure</h2>
+      <p>Towers, ports and rail that give nations room to grow.</p>
+      <p class="line">Districts, ports, high-speed rail</p>
+    </div>
+  </section>
+  <section>
+    <div class="copy">
+      <h2>Health</h2>
+      <p>Science that reaches every patient, near or far.</p>
+      <p class="line">Hospitals, medicines, diagnostics</p>
+    </div>
+  </section>
+  <section>
+    <div class="copy">
+      <h2>Capital</h2>
+      <p>Patient money for ideas measured in decades.</p>
+      <p class="line">Investment, insurance, ventures</p>
+    </div>
+  </section>
+  <section>
+    <div class="copy">
+      <h2>Space and technology</h2>
+      <p>Satellites and intelligent systems that link the planet.</p>
+      <p class="line">Launch, imaging, AI, chips</p>
+    </div>
+  </section>
+  <section class="finale">
+    <div class="copy">
+      <h2>Your legacy starts here</h2>
+      <p>Partners, investors and builders, this is your invitation.</p>
+    </div>
+  </section>
+</main>
+
+<div id="bar" aria-hidden="true"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var root = document.documentElement;
+  var canvas = document.getElementById('stage');
+  var button = document.getElementById('film');
+  var bar = document.getElementById('bar');
+  var sections = Array.prototype.slice.call(document.querySelectorAll('section'));
+  var words = Array.prototype.slice.call(document.querySelectorAll('.copy > *'));
+  var LAST = sections.length - 1;
+
+  var mqMobile = matchMedia('(max-width: 820px), (max-aspect-ratio: 4/5)');
+  var mqReduced = matchMedia('(prefers-reduced-motion: reduce)');
+  var mqDark = matchMedia('(prefers-color-scheme: dark)');
+  var reduced = mqReduced.matches;
+
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function mix(a, b, t) { return a + (b - a) * t; }
+  function smoothstep(a, b, v) { v = clamp((v - a) / (b - a), 0, 1); return v * v * (3 - 2 * v); }
+  function onChange(mq, fn) { mq.addEventListener ? mq.addEventListener('change', fn) : mq.addListener(fn); }
+
+  /* =====================================================================
+     Scroll map: page position <-> chapter number (0..6, fractional)
+     ===================================================================== */
+  var tops = [], boxes = [], maxScroll = 1, viewH = innerHeight;
+
+  function measure() {
+    viewH = innerHeight;
+    maxScroll = Math.max(1, root.scrollHeight - viewH);
+    tops = sections.map(function (s) { return s.offsetTop; });
+    boxes = words.map(function (el) {
+      var top = el.offsetTop + el.offsetParent.offsetTop;   // .copy, then its section offset
+      return { top: top, bottom: top + el.offsetHeight };
+    });
+  }
+  function toChapter(y) {
+    for (var i = LAST; i > 0; i--) if (y >= tops[i]) break;
+    if (i === LAST) return LAST;
+    return i + clamp((y - tops[i]) / (tops[i + 1] - tops[i]), 0, 1);
+  }
+  function toScroll(ch) {
+    var i = Math.min(Math.floor(ch), LAST - 1);
+    return Math.min(maxScroll, mix(tops[i], tops[i + 1], ch - i));
+  }
+
+  /* Progress bar, and copy that dissolves as it enters and leaves */
+  function paintPage(y) {
+    bar.style.transform = 'scaleX(' + clamp(y / maxScroll, 0, 1) + ')';
+    for (var i = 0; i < words.length; i++) {
+      var top = boxes[i].top - y, bottom = boxes[i].bottom - y;
+      var enter = clamp((viewH - top) / (viewH * .1), 0, 1);
+      var leave = clamp((bottom - viewH * .1) / (viewH * .16), 0, 1);
+      words[i].style.opacity = enter * leave;
+    }
+  }
+
+  /* =====================================================================
+     Play the film
+     ===================================================================== */
+  var CHAPTER_SECONDS = 7;
+  var playing = false, filmTime = 0, filmY = 0, stillFor = 0;
+
+  // Slows down at each chapter, glides between them, never fully stops
+  function glide(t) { var i = Math.floor(t), f = t - i; return i + f - .75 * Math.sin(2 * Math.PI * f) / (2 * Math.PI); }
+  function unglide(ch) {
+    var lo = Math.floor(ch), hi = lo + 1;
+    for (var n = 0; n < 24; n++) { var m = (lo + hi) / 2; if (glide(m) < ch) lo = m; else hi = m; }
+    return (lo + hi) / 2;
+  }
+  function play() {
+    if (scrollY >= maxScroll - 2) scrollTo(0, 0);
+    filmTime = unglide(toChapter(scrollY));
+    filmY = scrollY; stillFor = 0; playing = true;
+    button.textContent = 'Pause';
+  }
+  function stop() {
+    if (!playing) return;
+    playing = false;
+    button.textContent = 'Play the film';
+  }
+  function runFilm(dt) {
+    if (Math.abs(scrollY - filmY) > 3) return stop();       // e.g. the scrollbar was dragged
+    if (reduced) {                                          // cut between chapters, no travel
+      stillFor += dt;
+      if (stillFor < 5) return;
+      stillFor = 0;
+      scrollTo(0, toScroll(Math.min(LAST, Math.floor(toChapter(scrollY) + .05) + 1)));
+    } else {
+      filmTime += dt / CHAPTER_SECONDS;
+      scrollTo(0, toScroll(Math.min(LAST, glide(filmTime))));
+    }
+    filmY = scrollY;
+    if (reduced ? scrollY >= maxScroll - 1 : filmTime >= LAST) stop();
+  }
+  function onButton(e) { return e.target === button; }
+  button.addEventListener('click', function () { playing ? stop() : play(); });
+  addEventListener('wheel', stop, { passive: true });
+  addEventListener('touchstart', function (e) { if (!onButton(e)) stop(); }, { passive: true });
+  addEventListener('keydown', function (e) {
+    if (onButton(e) && (e.key === 'Enter' || e.key === ' ')) return;   // the click handles it
+    stop();
+  });
+
+  /* =====================================================================
+     Shapes: 14,000 points each
+     ===================================================================== */
+  var COUNT = 14000, STARS = 1000, TAU = Math.PI * 2;
+  var GOLDEN = Math.PI * (3 - Math.sqrt(5));
+
+  var state = 20260;                                        // seeded, so every visit looks the same
+  function rnd() {
+    state = (state + 0x6D2B79F5) | 0;
+    var t = Math.imul(state ^ (state >>> 15), 1 | state);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  }
+  function spread(a) { return (rnd() + rnd() + rnd() - 1.5) * a; }   // soft bell around 0
+
+  // Points are written in shuffled order so every morph crosses the whole form
+  function build(point) {
+    var out = new Float32Array(COUNT * 3), order = new Uint16Array(COUNT), i, j, k;
+    for (i = 0; i < COUNT; i++) order[i] = i;
+    for (i = COUNT - 1; i > 0; i--) { j = Math.floor(rnd() * (i + 1)); k = order[i]; order[i] = order[j]; order[j] = k; }
+    for (i = 0; i < COUNT; i++) out.set(point(i), order[i] * 3);
+    return out;
+  }
+  function onSphere(i, n, r) {
+    var y = 1 - 2 * (i + .5) / n, s = Math.sqrt(1 - y * y), a = i * GOLDEN;
+    return [Math.cos(a) * s * r, y * r, Math.sin(a) * s * r];
+  }
+  function turnX(p, a) { var c = Math.cos(a), s = Math.sin(a); return [p[0], p[1] * c - p[2] * s, p[1] * s + p[2] * c]; }
+  function turnY(p, a) { var c = Math.cos(a), s = Math.sin(a); return [p[0] * c + p[2] * s, p[1], p[2] * c - p[0] * s]; }
+  function turnZ(p, a) { var c = Math.cos(a), s = Math.sin(a); return [p[0] * c - p[1] * s, p[0] * s + p[1] * c, p[2]]; }
+
+  // 1. Hollow sphere, radius 5, with faint meridians and parallels
+  function globe() {
+    var skin = 9800;
+    return build(function (i) {
+      if (i < skin) return onSphere(i, skin, 5);
+      var a = rnd() * TAU, lat;
+      if (i % 5 < 3) {
+        lat = Math.asin(2 * rnd() - 1); a = Math.floor(rnd() * 16) / 16 * TAU;
+      } else {
+        lat = (Math.floor(rnd() * 9) - 4) * Math.PI / 10;
+      }
+      return [Math.cos(lat) * Math.cos(a) * 5, Math.sin(lat) * 5, Math.cos(lat) * Math.sin(a) * 5];
+    });
+  }
+
+  // 2. Sun: small sphere, disc of 72 rays (the disc is tilted by VIEW below)
+  function sun() {
+    var core = 4400;
+    return build(function (i) {
+      if (i < core) return onSphere(i, core, 1.6);
+      var ray = i % 72, reach = ray % 2 ? 4.2 : 5.5;
+      var r = 2.15 + (reach - 2.15) * Math.pow(rnd(), 1.25);
+      var a = ray / 72 * TAU, off = spread(.05);
+      return [Math.cos(a) * r - Math.sin(a) * off, spread(.05), Math.sin(a) * r + Math.cos(a) * off];
+    });
+  }
+
+  // 3. City: 9 x 9 towers, tallest in the centre
+  function city() {
+    var towers = [], total = 0, x, z;
+    for (x = -4; x <= 4; x++) for (z = -4; z <= 4; z++) {
+      var d2 = x * x + z * z;
+      var h = d2 ? .3 + 6.4 * Math.exp(-d2 / 5) * (.42 + .58 * rnd()) + rnd() * .9 : 7;
+      total += h + .4;
+      towers.push({ x: x * .9, z: z * .9, h: h, w: .19 + rnd() * .08, end: total });
+    }
+    return build(function (i) {
+      if (i < 900) {                                       // streets
+        var s = (Math.floor(rnd() * 10) - 4.5) * .9, l = (rnd() - .5) * 8.1;
+        return i % 2 ? [s, -3.4, l] : [l, -3.4, s];
+      }
+      var pick = rnd() * total, n = 0;
+      while (towers[n].end < pick) n++;
+      var t = towers[n], u = rnd() * 2 - 1, side = Math.floor(rnd() * 4), y, px, pz, kind = rnd();
+      if (kind < .62) {                                     // corners, denser towards the top
+        px = side & 1 ? 1 : -1; pz = side & 2 ? 1 : -1; y = t.h * (1 - Math.pow(rnd(), 1.5));
+      } else {                                              // floor plates and roof line
+        px = side < 2 ? u : side === 2 ? 1 : -1;
+        pz = side < 2 ? (side ? 1 : -1) : u;
+        y = kind < .8 ? t.h : Math.min(t.h, Math.floor(rnd() * t.h / .35) * .35);
+      }
+      return [t.x + px * t.w, y - 3.4, t.z + pz * t.w];
+    });
+  }
+
+  // 4. DNA: double helix with rungs
+  function helix() {
+    var H = 9.9, R = 1.75, turns = 2.4, rungs = 30;
+    return build(function (i) {
+      var y, a;
+      if (i < 9200) {
+        y = rnd() - .5; a = y * turns * TAU + (i % 2) * Math.PI;
+        return [Math.cos(a) * R + spread(.24), y * H + spread(.24), Math.sin(a) * R + spread(.24)];
+      }
+      y = (i % rungs + .5) / rungs - .5; a = y * turns * TAU;
+      var r = (rnd() * 2 - 1) * R;
+      return [Math.cos(a) * r + spread(.05), y * H + spread(.05), Math.sin(a) * r + spread(.05)];
+    });
+  }
+
+  // 5. Three torus rings, each linked through the other two
+  var RING = { R: 2.95, r: .3, offset: 1.75, lean: .85 };
+  function ringPoint(k, a, b) {
+    var q = RING.R + RING.r * Math.cos(b);
+    var p = [Math.cos(a) * q, Math.sin(a) * q, RING.r * Math.sin(b)];
+    p = turnX(p, RING.lean);
+    p[0] += RING.offset;
+    return turnZ(p, Math.PI / 2 + k * TAU / 3);
+  }
+  function rings() {
+    return build(function (i) { return ringPoint(i % 3, rnd() * TAU, rnd() * TAU); });
+  }
+
+  // 6. Planet with four tilted orbits, one satellite on each
+  function orbits() {
+    var R = [2.7, 3.5, 4.35, 5.2], X = [.35, -.6, 1.05, -.2], Z = [.3, .75, -.35, -.6], S = [.8, 2.6, 4.1, 5.6];
+    var planet = 5200;
+    return build(function (i) {
+      if (i < planet) return onSphere(i, planet, 1.7);
+      var k = i % 4, p;
+      if (i % 25 < 2) {
+        p = onSphere(Math.floor(rnd() * 90), 90, .17);
+        p[0] += Math.cos(S[k]) * R[k]; p[2] += Math.sin(S[k]) * R[k];
+      } else {
+        var a = rnd() * TAU, q = R[k] + spread(.07);
+        p = [Math.cos(a) * q, spread(.05), Math.sin(a) * q];
+      }
+      return turnZ(turnX(p, X[k]), Z[k]);
+    });
+  }
+
+  // 7. "HYB", sampled from a hidden 2D canvas, with dust around it
+  function wordmark() {
+    var W = 1000, H = 420, c = document.createElement('canvas');
+    c.width = W; c.height = H;
+    var g = c.getContext('2d'), size = 300, face = '"Bodoni Moda", "Bodoni 72", Didot, "Times New Roman", serif';
+    g.font = '600 ' + size + 'px ' + face;
+    var gap = .05;                                          // air between the letters, in em
+    size = Math.min(480, size * 900 / (g.measureText('HYB').width + 2 * gap * size));
+    g.font = '600 ' + size + 'px ' + face;
+    var up = g.measureText('H').actualBoundingBoxAscent || size * .7, at = 0;
+    var wide = ['H', 'Y', 'B'].map(function (l) { return g.measureText(l).width; });
+    at = (W - wide[0] - wide[1] - wide[2] - 2 * gap * size) / 2;
+    ['H', 'Y', 'B'].forEach(function (l, i) { g.fillText(l, at, H / 2 + up / 2); at += wide[i] + gap * size; });
+    var px = g.getImageData(0, 0, W, H).data, fill = [], edge = [];
+    function ink(x, y) { return px[(y * W + x) * 4 + 3] > 110; }
+    for (var y = 2; y < H - 2; y++) for (var x = 2; x < W - 2; x++) {
+      if (!ink(x, y)) continue;
+      fill.push(x, y);
+      if (!ink(x - 2, y) || !ink(x + 2, y) || !ink(x, y - 2) || !ink(x, y + 2)) edge.push(x, y);
+    }
+    var scale = 11.6 / 900, dust = 1500;
+    return build(function (i) {
+      if (i < dust || !fill.length) {
+        var a = rnd() * TAU, r = .55 + Math.pow(rnd(), .7) * .75;
+        return [Math.cos(a) * r * 7.2, Math.sin(a) * r * 3.6, spread(4)];
+      }
+      var from = i % 5 < 2 ? edge : fill;                   // outlines keep the hairlines crisp
+      var n = Math.floor(rnd() * from.length / 2) * 2;
+      return [(from[n] + rnd() - W / 2) * scale, (H / 2 - from[n + 1] - rnd()) * scale, (rnd() - .5) * .5];
+    });
+  }
+
+  /* =====================================================================
+     Scene
+     ===================================================================== */
+  // How each shape is presented to the camera: lean forward (x), lean sideways (z)
+  var VIEW = [[.22, -.2], [.95, -.3], [.2, 0], [0, -.38], [-.12, 0], [.3, 0], [0, 0]];
+
+  var VERT = [
+    'attribute vec3 aNext;',
+    'attribute vec4 aSeed;',
+    'uniform float uF, uTime, uBurst, uIntro, uUnit, uMin, uAlpha, uLight;',
+    'varying float vAlpha; varying float vTone; varying float vSoft;',
+    'void main() {',
+    '  float d = aSeed.x * .22;',                            // each point leaves at its own moment
+    '  float t = smoothstep(.12 + d, .66 + d, uF);',
+    '  vec3 p = mix(position, aNext, t);',
+    '  p += normalize(p + vec3(.0001)) * sin(t * 3.14159265) * (.25 + aSeed.y * 1.5) * uBurst;',
+    '  p += sin(uTime * (.5 + aSeed.z) + aSeed.wxy * 6.2831853) * .025;',
+    '  p *= 1. + (1. - uIntro) * (.5 + aSeed.y * 2.2);',
+    '  vec3 facing = mat3(modelMatrix) * p;',
+    '  vec4 mv = modelViewMatrix * vec4(p, 1.);',
+    '  gl_Position = projectionMatrix * mv;',
+    '  float big = step(.975, aSeed.w);',                    // a few soft, out-of-focus sparks
+    '  float s = mix(.034 + .036 * aSeed.z, .2 + .16 * aSeed.x, big);',
+    '  gl_PointSize = max(uMin, s * uUnit / -mv.z);',
+    '  float glint = .8 + .2 * sin(uTime * (1. + aSeed.y * 2.) + aSeed.x * 40.);',
+    '  vAlpha = uAlpha * uIntro * glint * mix(mix(.3, .45, uLight), 1., smoothstep(-4.5, 4.5, facing.z)) * mix(1., .3, big);',
+    '  vTone = aSeed.y; vSoft = big;',
+    '}'
+  ].join('\n');
+
+  var STAR_VERT = [
+    'attribute vec4 aSeed;',
+    'uniform float uTime, uIntro, uUnit, uMin, uAlpha;',
+    'varying float vAlpha; varying float vTone; varying float vSoft;',
+    'void main() {',
+    '  vec4 mv = modelViewMatrix * vec4(position, 1.);',
+    '  gl_Position = projectionMatrix * mv;',
+    '  gl_PointSize = max(uMin, (.09 + .16 * aSeed.x * aSeed.x) * uUnit / -mv.z);',
+    '  vAlpha = uAlpha * uIntro * (.3 + .6 * aSeed.y) * (.7 + .3 * sin(uTime * (.4 + aSeed.z) + aSeed.w * 6.2831853));',
+    '  vTone = aSeed.z; vSoft = 0.;',
+    '}'
+  ].join('\n');
+
+  var FRAG = [
+    'precision highp float;',
+    'uniform vec3 uGold; uniform float uLight;',
+    'varying float vAlpha; varying float vTone; varying float vSoft;',
+    'void main() {',
+    '  float r = length(gl_PointCoord - .5) * 2.;',
+    '  float a = mix(1. - smoothstep(.55, 1., r), pow(max(0., 1. - r), 2.), vSoft);',
+    '  if (a * vAlpha < .004) discard;',
+    '  vec3 pale = mix(uGold, vec3(1., .95, .84), .55);',
+    '  vec3 deep = uGold * vec3(.86, .7, .5);',
+    '  vec3 c = vTone < .5 ? mix(deep, uGold, vTone * 2.) : mix(uGold, mix(pale, uGold, uLight), vTone * 2. - 1.);',
+    '  gl_FragColor = vec4(c, a * vAlpha);',
+    '}'
+  ].join('\n');
+
+  var renderer, scene, camera, tilt, form, stars, uniforms, shapes, segment = -1, place = null;
+  var alive = false, dirty = true;
+
+  function seeds(n) {
+    var a = new Float32Array(n * 4);
+    for (var i = 0; i < a.length; i++) a[i] = rnd();
+    return new THREE.BufferAttribute(a, 4);
+  }
+
+  function createScene() {
+    renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: false, powerPreference: 'high-performance' });
+    scene = new THREE.Scene();
+    camera = new THREE.PerspectiveCamera(42, 1, .1, 200);
+
+    uniforms = {
+      uF: { value: 0 }, uTime: { value: 0 }, uBurst: { value: 1 }, uIntro: { value: 0 },
+      uUnit: { value: 1000 }, uMin: { value: 1 }, uAlpha: { value: 1 },
+      uLight: { value: 0 }, uGold: { value: new THREE.Color() }
+    };
+    function material(vertex, own) {
+      return new THREE.ShaderMaterial({
+        uniforms: Object.assign({}, uniforms, own), vertexShader: vertex, fragmentShader: FRAG,
+        transparent: true, depthTest: false, depthWrite: false
+      });
+    }
+
+    shapes = [globe(), sun(), city(), helix(), rings(), orbits(), wordmark()].map(function (a) {
+      return new THREE.BufferAttribute(a, 3);
+    });
+    var geo = new THREE.BufferGeometry();
+    geo.setAttribute('aSeed', seeds(COUNT));
+    form = new THREE.Points(geo, material(VERT));
+    form.frustumCulled = false;
+    tilt = new THREE.Group();
+    tilt.add(form);
+    scene.add(tilt);
+    useSegment(0);
+
+    var far = new Float32Array(STARS * 3);
+    for (var i = 0; i < STARS; i++) {
+      var p = onSphere(i, STARS, 16 + Math.pow(rnd(), .6) * 44);
+      far.set(p, i * 3);
+    }
+    var sky = new THREE.BufferGeometry();
+    sky.setAttribute('position', new THREE.BufferAttribute(far, 3));
+    sky.setAttribute('aSeed', seeds(STARS));
+    stars = new THREE.Points(sky, material(STAR_VERT, { uAlpha: { value: 1 } }));
+    stars.frustumCulled = false;
+    stars.renderOrder = -1;
+    scene.add(stars);
+
+    // Redraw the word once the real typeface has arrived
+    if (document.fonts && document.fonts.load) {
+      document.fonts.load('600 300px "Bodoni Moda"', 'HYB').then(function (found) {
+        if (!found.length) return;
+        shapes[LAST].copyArray(wordmark());
+        shapes[LAST].needsUpdate = true;
+        dirty = true;
+      }).catch(function () {});
+    }
+  }
+
+  // All shapes live on the GPU; a transition only needs the pair in play
+  function useSegment(i) {
+    if (i === segment) return;
+    segment = i;
+    form.geometry.setAttribute('position', shapes[i]);
+    form.geometry.setAttribute('aNext', shapes[i + 1]);
+  }
+
+  function applyTheme() {
+    if (!renderer) return;
+    var css = getComputedStyle(root);
+    var bg = new THREE.Color(css.getPropertyValue('--bg').trim());
+    var light = bg.r + bg.g + bg.b > 1.5;
+    renderer.setClearColor(bg, 1);
+    uniforms.uGold.value.set(css.getPropertyValue('--gold').trim());
+    uniforms.uLight.value = light ? 1 : 0;
+    // Light adds up on black; on ivory the gold is laid down like ink
+    form.material.blending = stars.material.blending = light ? THREE.NormalBlending : THREE.AdditiveBlending;
+    dirty = true;
+  }
+
+  function resize() {
+    measure();
+    filmY = scrollY;
+    dirty = true;
+    if (!renderer) return;
+    var w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight, aspect = w / h;
+    var ratio = Math.min(devicePixelRatio || 1, 2), slope = Math.tan(camera.fov * Math.PI / 360);
+    renderer.setPixelRatio(ratio);
+    renderer.setSize(w, h, false);
+    uniforms.uUnit.value = h * ratio / (2 * slope);
+    uniforms.uMin.value = 1.15 * ratio;
+
+    // Visible height at the object, wide enough for the widest shape on narrow screens
+    var tall;
+    if (mqMobile.matches) {
+      tall = Math.max(19, 12.8 / aspect);
+      place = { x: 0, y: tall / 2 - 7.3, endY: tall / 2 - 6.6 };
+    } else {
+      tall = Math.max(13.4, 20.5 / aspect);
+      place = { x: tall * aspect * .205, y: 0, endY: tall * .19 };
+    }
+    place.z = tall / (2 * slope); place.tall = tall; place.w = w; place.h = h;
+  }
+
+  /* =====================================================================
+     Frame loop
+     ===================================================================== */
+  var last = 0, clock = 0, intro = 0, shown = 0, spin = 0, faceTo = null;
+  var aimX = 0, aimY = 0, lookX = 0, lookY = 0, lastY = -1;
+
+  addEventListener('pointermove', function (e) {
+    if (e.pointerType === 'touch') return;
+    aimX = e.clientX / innerWidth * 2 - 1;
+    aimY = e.clientY / innerHeight * 2 - 1;
+  }, { passive: true });
+
+  function render(dt, chapter) {
+    var still = reduced;
+    clock += still ? 0 : dt;
+    intro = still ? 1 : Math.min(1, intro + dt / 2.6);
+    shown = still ? chapter : shown + (chapter - shown) * (1 - Math.exp(-dt * 5.5));
+    if (Math.abs(chapter - shown) < .0002) shown = chapter;
+
+    var i = Math.min(Math.floor(shown), LAST - 1), f = shown - i, fade = 1;
+    if (still) {                                            // cross-dissolve instead of flying points
+      fade = smoothstep(.06, .4, Math.abs(f - .5));
+      f = f < .5 ? 0 : 1;
+    }
+    useSegment(i);
+    var t = smoothstep(.15, .85, f), end = i === LAST - 1 ? t : 0;
+
+    uniforms.uF.value = f;
+    uniforms.uTime.value = clock;
+    uniforms.uBurst.value = still ? 0 : 1;
+    uniforms.uIntro.value = 1 - Math.pow(1 - intro, 3);
+    uniforms.uAlpha.value = fade * (uniforms.uLight.value ? .85 : .8);
+
+    // Slow turn; for the finale it eases round to the nearest front-facing angle
+    if (!still) spin += dt * .16 * (1 - end);
+    if (end === 0) faceTo = null;
+    else if (faceTo === null) faceTo = Math.round(spin / TAU) * TAU;
+    form.rotation.y = end ? mix(spin, faceTo, end) + Math.sin(clock * .5) * .07 * end : spin;
+    stars.rotation.y = -clock * .012;
+
+    tilt.rotation.set(mix(VIEW[i][0], VIEW[i + 1][0], t), 0, mix(VIEW[i][1], VIEW[i + 1][1], t));
+    // Shift the lens rather than the object: it sits beside the words with no perspective skew
+    var w = place.w, h = place.h, px = h / place.tall;
+    camera.setViewOffset(w, h, -mix(place.x, 0, end) * px, mix(place.y, place.endY, end) * px, w, h);
+
+    var ease = 1 - Math.exp(-dt * 2.5);
+    lookX = still ? 0 : lookX + (aimX - lookX) * ease;
+    lookY = still ? 0 : lookY + (aimY - lookY) * ease;
+    camera.position.set(lookX * 1.1, -lookY * .7, place.z + (still ? 0 : Math.sin(f * Math.PI) * .9));
+    camera.lookAt(0, 0, 0);
+
+    renderer.render(scene, camera);
+  }
+
+  function frame(now) {
+    requestAnimationFrame(frame);
+    var dt = Math.min(.05, (now - last) / 1000 || 0);
+    last = now;
+    if (playing) runFilm(dt);
+    var y = scrollY, moved = y !== lastY;
+    if (moved || dirty) paintPage(y);
+    if (alive && (!reduced || moved || dirty)) render(dt, toChapter(y));
+    lastY = y;
+    dirty = false;
+  }
+
+  /* =====================================================================
+     Start, with a plain readable page if 3D is unavailable
+     ===================================================================== */
+  function setAlive(ok) {
+    alive = ok;
+    root.classList.toggle('no-webgl', !ok);
+    button.hidden = !ok;
+    dirty = true;
+    if (!ok) stop();
+  }
+  try {
+    createScene();
+    setAlive(true);
+  } catch (err) {
+    renderer = null;
+    setAlive(false);
+  }
+  canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); setAlive(false); });
+  canvas.addEventListener('webglcontextrestored', function () { setAlive(true); resize(); });
+
+  applyTheme();
+  resize();
+  shown = toChapter(scrollY);
+  addEventListener('resize', resize);
+  addEventListener('load', resize);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(resize);
+  onChange(mqDark, applyTheme);
+  onChange(mqReduced, function () { reduced = mqReduced.matches; dirty = true; });
+  new MutationObserver(applyTheme).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
