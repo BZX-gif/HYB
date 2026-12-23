@@ -260,6 +260,7 @@
      ===================================================================== */
   var CHAPTER_SECONDS = 7;
   var playing = false, filmTime = 0, filmY = 0, stillFor = 0;
+  var autoIn = 0;                                           // seconds until the film starts itself, 0 = off
 
   // Slows down at each chapter, glides between them, never fully stops
   function glide(t) { var i = Math.floor(t), f = t - i; return i + f - .75 * Math.sin(2 * Math.PI * f) / (2 * Math.PI); }
@@ -269,12 +270,14 @@
     return (lo + hi) / 2;
   }
   function play() {
+    autoIn = 0;
     if (scrollY >= maxScroll - 2) scrollTo(0, 0);
     filmTime = unglide(toChapter(scrollY));
     filmY = scrollY; stillFor = 0; playing = true;
     button.textContent = 'Pause';
   }
   function stop() {
+    autoIn = 0;                                             // any input also cancels a pending start
     if (!playing) return;
     playing = false;
     button.textContent = 'Play the film';
@@ -298,6 +301,7 @@
   addEventListener('wheel', stop, { passive: true });
   addEventListener('touchstart', function (e) { if (!onButton(e)) stop(); }, { passive: true });
   addEventListener('keydown', function (e) {
+    if (/^(F11|Shift|Control|Alt|AltGraph|Meta)$/.test(e.key) || (e.ctrlKey && e.metaKey)) return;   // going full screen
     if (onButton(e) && (e.key === 'Enter' || e.key === ' ')) return;   // the click handles it
     stop();
   });
@@ -714,6 +718,8 @@
     requestAnimationFrame(frame);
     var dt = Math.min(.05, (now - last) / 1000 || 0);
     last = now;
+    if (autoIn && scrollY > 3) autoIn = 0;                  // already exploring
+    if (autoIn && (autoIn -= dt) <= 0) play();
     if (playing) runFilm(dt);
     var y = scrollY, moved = y !== lastY;
     if (moved || dirty) paintPage(y);
@@ -741,6 +747,12 @@
   }
   canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); setAlive(false); });
   canvas.addEventListener('webglcontextrestored', function () { setAlive(true); resize(); });
+
+  // Every visit opens on the first chapter and plays by itself, unless less motion was asked for
+  if (alive && !reduced) {
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    autoIn = 2.4;                                           // let the globe assemble first
+  }
 
   applyTheme();
   resize();
